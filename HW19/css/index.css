@@ -1,0 +1,48 @@
+body {
+    background-color:rgb(241, 245, 182);
+}
+
+.hobbies-list {
+    border: 10px dotted rgb(252, 47, 255);
+}
+
+span {
+    display: block;
+}
+
+.header1 {
+    margin-bottom: 20px;
+}
+
+.my-table {
+    width: 50%;
+    border-style: double;
+    border-width: 10px;
+    color: blueviolet;
+    border-radius: 100%;
+    padding: 30px;
+}
+
+h1 {
+    font-family:Brush Script MT, Brush Script Std, cursive;
+    color: brown;
+    font-size: 50px;
+}
+
+.link-wow {
+    text-decoration: none;
+    color: coral;
+    padding: 20px;
+    display: block;
+    background-color: pink;
+    width: 150px;
+}
+
+.link-wow:hover{
+    background-color: darkmagenta;
+}
+
+.header2{
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: blue;
+}
