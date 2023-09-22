@@ -21,15 +21,11 @@
 					}
 				},
 				"url": {
-					"raw": "https://qauto.forstudy.space/api/auth/signup",
-					"protocol": "https",
+					"raw": "{{URL}}/auth/signup",
 					"host": [
-						"qauto",
-						"forstudy",
-						"space"
+						"{{URL}}"
 					],
 					"path": [
-						"api",
 						"auth",
 						"signup"
 					]
@@ -52,15 +48,11 @@
 					}
 				},
 				"url": {
-					"raw": "https://qauto.forstudy.space/api/auth/signin",
-					"protocol": "https",
+					"raw": "{{URL}}/auth/signin",
 					"host": [
-						"qauto",
-						"forstudy",
-						"space"
+						"{{URL}}"
 					],
 					"path": [
-						"api",
 						"auth",
 						"signin"
 					]
@@ -83,15 +75,11 @@
 					}
 				},
 				"url": {
-					"raw": "https://qauto.forstudy.space/api/users/profile",
-					"protocol": "https",
+					"raw": "{{URL}}/users/profile",
 					"host": [
-						"qauto",
-						"forstudy",
-						"space"
+						"{{URL}}"
 					],
 					"path": [
-						"api",
 						"users",
 						"profile"
 					]
@@ -114,15 +102,11 @@
 					}
 				},
 				"url": {
-					"raw": "https://qauto.forstudy.space/api/cars",
-					"protocol": "https",
+					"raw": "{{URL}}/cars",
 					"host": [
-						"qauto",
-						"forstudy",
-						"space"
+						"{{URL}}"
 					],
 					"path": [
-						"api",
 						"cars"
 					]
 				}
@@ -144,20 +128,43 @@
 					}
 				},
 				"url": {
-					"raw": "https://qauto.forstudy.space/api/expenses",
-					"protocol": "https",
+					"raw": "{{URL}}/expenses",
 					"host": [
-						"qauto",
-						"forstudy",
-						"space"
+						"{{URL}}"
 					],
 					"path": [
-						"api",
 						"expenses"
 					]
 				}
 			},
 			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "URL",
+			"value": "https://qauto.forstudy.space/api",
+			"type": "string"
 		}
 	]
 }
