@@ -1,0 +1,26 @@
+<html>
+
+<head>
+</head>
+
+<body>
+    <script type="text/javascript">
+        let ClientAge = Number(prompt("Введіть ваш вік"))
+        if (isNaN(ClientAge) || ClientAge < 0) {
+            alert('Невірний вік')
+        }
+
+        if (ClientAge >= 0 && ClientAge < 18) {
+            alert('Ви ще не повнолітній')
+        }
+
+        if (ClientAge >= 18) {
+            alert('Ви стали дорослим')
+        }
+
+
+    </script>
+
+</body>
+
+</html>

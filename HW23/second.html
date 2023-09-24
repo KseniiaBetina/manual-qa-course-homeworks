@@ -1,0 +1,28 @@
+<html>
+
+<head>
+</head>
+
+<body>
+    <script type="text/javascript">
+        let a = Number(prompt("Введіть перше число"))
+        let b = Number(prompt("Введіть друге число"))
+
+        if (isNaN(a) || isNaN(b) || b == 0) {
+            alert('Не вірно введені дані')
+        }
+        else {
+            if (a % b != 0) {
+                alert('Ділиться з залишком: ' + a % b)
+            }
+            else {
+                alert('Ділиться: ' + a / b)
+            }
+        }
+
+
+    </script>
+
+</body>
+
+</html>

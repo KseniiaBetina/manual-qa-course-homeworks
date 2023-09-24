@@ -1,0 +1,37 @@
+<html>
+
+<head>
+</head>
+
+<body>
+    <script type="text/javascript">
+        let WorkExperience = Number(prompt("Скільки років ви працюєте в компанії?"))
+        let Salary = Number(prompt("Яка у вас поточна заробітна плата?"))
+        let NewSalary
+
+        if (WorkExperience <= 0) {
+            alert("Досвід має бути від 1 року")
+        }
+        else if (WorkExperience > 0 && WorkExperience <= 3) {
+            NewSalary = Salary * 0.1 + Salary
+        }
+        else {
+            NewSalary = Salary * 0.2 + Salary
+        }
+
+        if (NewSalary < 4000) {
+            NewSalary = NewSalary + 1000
+        }
+        else {
+            NewSalary = NewSalary + 500
+        }
+        alert('Вітаємо! Ваша нова заробітня плата: ' + NewSalary)
+
+
+
+
+    </script>
+
+</body>
+
+</html>
