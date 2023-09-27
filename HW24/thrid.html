@@ -1,0 +1,33 @@
+<html>
+
+<head>
+    <title>
+        функція isEmpty(obj)
+    </title>
+</head>
+
+<body>
+    <script type="text/javascript">
+        function isEmpty(object) {
+            for (let key in object) {
+                return false;
+            }
+            return true;
+        }
+
+        let obj1 = {
+            name: "Ksu",
+            surname: "Derbentseva"
+        }
+
+        let obj2 = {}
+
+        document.writeln(isEmpty(obj1));
+        document.writeln(isEmpty(obj2))
+
+
+
+    </script>
+</body>
+
+</html>

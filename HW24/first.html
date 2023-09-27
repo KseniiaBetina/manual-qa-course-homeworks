@@ -1,0 +1,32 @@
+<html>
+
+<head>
+    <title>
+        page user
+    </title>
+</head>
+
+<body>
+    <script type="text/javascript">
+        let user = {}
+
+        user.name = "Ivan";
+        user.surname = "Smit";
+
+        document.writeln(user.name);
+        document.writeln(user.surname);
+        document.writeln("<br>");
+
+        user.name = "Petro";
+        document.writeln(user.name);
+
+        delete user.name;
+        document.writeln("<br>");
+        document.writeln(user.name);
+        document.writeln(user.surname);
+
+
+    </script>
+</body>
+
+</html>

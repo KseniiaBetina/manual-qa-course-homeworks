@@ -1,0 +1,43 @@
+<html>
+
+<head>
+    <title>
+        функція CalcSalaries
+    </title>
+</head>
+
+<body>
+    <script type="text/javascript">
+        function CalcSalaries(WorkExperience, Salary) {
+            let NewSalary
+
+            if (WorkExperience <= 0) {
+                alert("Досвід має бути від 1 року")
+            }
+            else if (WorkExperience > 0 && WorkExperience <= 3) {
+                NewSalary = Salary * 0.1 + Salary
+            }
+            else {
+                NewSalary = Salary * 0.2 + Salary
+            }
+
+            if (NewSalary < 4000) {
+                NewSalary = NewSalary + 1000
+            }
+            else {
+                NewSalary = NewSalary + 500
+            }
+            return NewSalary;
+        }
+
+        let workExperience = Number(prompt("Скільки років ви працюєте в компанії?"))
+        let salary = Number(prompt("Яка у вас поточна заробітна плата?"))
+        let newSalary = CalcSalaries(workExperience, salary)
+        alert('Вітаємо! Ваша нова заробітня плата: ' + newSalary)
+        document.writeln(newSalary)
+
+
+    </script>
+</body>
+
+</html>
