@@ -1,0 +1,322 @@
+{
+	"info": {
+		"_postman_id": "436af4fd-a0d8-459c-bd8c-dcd638fe68cd",
+		"name": "HW 25",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29596922"
+	},
+	"item": [
+		{
+			"name": "signup",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"",
+							"let RequestBody = JSON.parse(pm.request.body)",
+							"console.log(RequestBody)",
+							"",
+							"let ResponseData = pm.response.json()",
+							"console.log(ResponseData)",
+							"",
+							"pm.environment.set(\"Email\", RequestBody.email)",
+							"pm.environment.set(\"UserID\",ResponseData.data.userId)",
+							"",
+							"console.log (pm.environment.get(\"Email\"));",
+							"console.log (pm.environment.get(\"UserID\"));",
+							"",
+							"pm.test(\"Status code is 201\", () => {",
+							"  pm.expect(pm.response.code).to.eql(201);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Kseniia\",\n  \"lastName\": \"Derbentsevaa\",\n  \"email\": \"{{$randomEmail}}\",\n  \"password\": \"Qwerty12345\",\n  \"repeatPassword\": \"Qwerty12345\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL}}/auth/signup",
+					"host": [
+						"{{URL}}"
+					],
+					"path": [
+						"auth",
+						"signup"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "signin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"",
+							"pm.test(\"Status code is 200\", () => {",
+							"  pm.expect(pm.response.code).to.eql(200);",
+							"});",
+							"",
+							"",
+							"pm.test(\"User is is valid\", () => {",
+							"  pm.expect(pm.response.json().data.userId).to.eql(pm.environment.get(\"UserID\"));",
+							"});",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"{{Email}}\",\n  \"password\": \"Qwerty12345\",\n  \"remember\": true\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL}}/auth/signin",
+					"host": [
+						"{{URL}}"
+					],
+					"path": [
+						"auth",
+						"signin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "edit user's profile",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let RequestBody = JSON.parse (pm.request.body)",
+							"let ResponseBody = pm.response.json()",
+							"",
+							"pm.test(\"Status code is 200\", () => {",
+							"  pm.expect(pm.response.code).to.eql(200);",
+							"});",
+							"",
+							"",
+							"pm.test(\"User is is valid\", () => {",
+							"  pm.expect(ResponseBody.data.userId).to.eql(pm.environment.get(\"UserID\"));",
+							"});",
+							"",
+							"pm.test(\"Name changed\", () => {",
+							"  pm.expect(ResponseBody.data.name).to.eql(RequestBody.name);",
+							"});",
+							"",
+							"pm.test(\"lastName changed\", () => {",
+							"  pm.expect(ResponseBody.data.lastName).to.eql(RequestBody.lastName);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"photo\": \"user-1621352948859.jpg\",\n  \"name\": \"ksusha\",\n  \"lastName\": \"ksusha\",\n  \"dateBirth\": \"2021-03-17T15:21:05.000Z\",\n  \"country\": \"Ukraine\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL}}/users/profile",
+					"host": [
+						"{{URL}}"
+					],
+					"path": [
+						"users",
+						"profile"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add new car",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let RequestBody = JSON.parse (pm.request.body)",
+							"let ResponseBody = pm.response.json()",
+							"",
+							"pm.test(\"Status code is 201\", () => {",
+							"  pm.expect(pm.response.code).to.eql(201);",
+							"});",
+							"",
+							"",
+							"pm.test(\"CarID more then 0\", () => {",
+							"  pm.expect(ResponseBody.data.id).above(0);",
+							"});",
+							"",
+							"pm.test(\"Milage is valid\", () => {",
+							"  pm.expect(ResponseBody.data.initialMileage).to.eql(RequestBody.mileage);",
+							"});",
+							"",
+							"pm.environment.set(\"CarID\", ResponseBody.data.id)",
+							"pm.environment.set(\"Milage\",ResponseBody.data.mileage)",
+							"pm.environment.set(\"carCreatedAt\",ResponseBody.data.carCreatedAt)"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"carBrandId\": 4,\n  \"carModelId\": 16,\n  \"mileage\": {{$randomInt}}\n}\n\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL}}/cars",
+					"host": [
+						"{{URL}}"
+					],
+					"path": [
+						"cars"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create an expenses",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.environment.set(\"Milage\", pm.environment.get(\"Milage\") + 100)",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {",
+							"  pm.expect(pm.response.code).to.eql(200);",
+							"});",
+							"",
+							"let RequestBody = JSON.parse (pm.request.body)",
+							"let ResponseBody = pm.response.json()",
+							"",
+							"pm.test(\"CarID check\", () => {",
+							"  pm.expect(ResponseBody.data.carId).to.eql(RequestBody.carId);",
+							"});",
+							"",
+							"pm.test(\"Milage check\", () => {",
+							"  pm.expect(ResponseBody.data.mileage).to.eql(RequestBody.mileage);",
+							"});",
+							"",
+							"pm.test(\"Date check\", () => {",
+							"  pm.expect(ResponseBody.data.reportedAt).to.eql(RequestBody.reportedAt);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"carId\": {{CarID}},\n  \"reportedAt\": \"{{carCreatedAt}}\",\n  \"mileage\": {{Milage}},\n  \"liters\": 22,\n  \"totalCost\": 22,\n  \"forceMileage\": false\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{URL}}/expenses",
+					"host": [
+						"{{URL}}"
+					],
+					"path": [
+						"expenses"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "URL",
+			"value": "https://qauto.forstudy.space/api",
+			"type": "string"
+		}
+	]
+}
